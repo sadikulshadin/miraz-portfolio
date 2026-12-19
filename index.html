@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehedi Hasan Miraz — Software Engineer, Dhaka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--background:#FAF9F6;--foreground:#11120F;--card:#FFFFFF;--card-foreground:#14140F;--primary:#0B5D4B;--primary-foreground:#FFFFFF;--secondary:#EDEAE1;--secondary-foreground:#14140F;--muted:#F1EFE8;--muted-foreground:#5A594F;--accent:#0F5C4E;--accent-foreground:#FFFFFF;--border:#E1DED3;--ring:#0F5C4E;--radius:12px;--shadow:0 1px 2px rgba(17,18,15,.06),0 18px 40px -28px rgba(17,18,15,.35);--font-display:'Archivo',ui-sans-serif,system-ui,sans-serif;--font-sans:'Archivo',ui-sans-serif,system-ui,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+img,video{max-width:100%;height:auto}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.025em;line-height:1.12;font-weight:600}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--font-mono);font-size:13px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted-foreground)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--radius);font-family:var(--font-sans);font-size:16px;font-weight:500;letter-spacing:-0.01em;border:1px solid transparent;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.btn-primary:hover{background:color-mix(in srgb,var(--primary) 84%,var(--foreground));text-decoration:none}
+.btn-ghost{background:transparent;color:var(--foreground);border-color:var(--border)}
+.btn-ghost:hover{border-color:var(--foreground);text-decoration:none}
+.textlink{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:var(--primary);font-weight:500}
+.textlink svg{width:16px;height:16px;margin-left:8px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+.site-header{position:sticky;top:0;z-index:20;background:var(--background);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.wordmark{font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:-0.02em;color:var(--foreground)}
+.wordmark:hover{text-decoration:none;color:var(--primary)}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{color:var(--foreground);font-size:15px;font-weight:500}
+.nav a:hover{color:var(--primary);text-decoration:none}
+.nav .btn{font-size:15px;min-height:44px;padding:0 20px}
+.nav .btn:hover{color:var(--primary-foreground)}
+
+.hero{padding:96px 0 88px;border-bottom:1px solid var(--border)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:80px;align-items:start}
+.hero-label{margin-bottom:24px}
+.hero h1{font-size:clamp(40px,6.4vw,64px);letter-spacing:-0.035em;line-height:1.02;font-weight:600;margin-bottom:8px}
+.hero .sub{font-family:var(--font-display);font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:-0.02em;line-height:1.2;color:var(--muted-foreground);margin-bottom:28px}
+.hero p.lead{font-size:17px;line-height:1.6;max-width:52ch;color:var(--foreground);margin-bottom:36px}
+.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.settle{animation:settle .7s cubic-bezier(.2,.7,.2,1) both}
+.settle.d1{animation-delay:.06s}
+.settle.d2{animation-delay:.12s}
+.settle.d3{animation-delay:.18s}
+.settle.d4{animation-delay:.24s}
+@keyframes settle{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.settle{animation:none}}
+
+.now-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.now-card .mono{display:block;margin-bottom:16px;color:var(--primary)}
+.now-card ul{display:grid;gap:12px}
+.now-card li{font-size:15px;line-height:1.45;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.now-card li:last-child{border-bottom:0;padding-bottom:0}
+.now-card li span{display:block;font-family:var(--font-mono);font-size:12px;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:2px}
+
+section{padding:96px 0}
+section + section{border-top:1px solid var(--border)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(28px,3.4vw,34px)}
+.section-head .note{font-family:var(--font-mono);font-size:13px;color:var(--muted-foreground);letter-spacing:0.04em}
+
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.about-grid p{font-size:17px;line-height:1.65;max-width:58ch}
+.about-grid p + p{margin-top:20px}
+.about-facts{display:grid;gap:16px;align-content:start;border-left:1px solid var(--border);padding-left:32px}
+.about-facts div{display:grid;gap:2px}
+.about-facts dt{font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted-foreground)}
+.about-facts dd{font-size:16px;font-weight:500}
+
+.skills{background:color-mix(in srgb,var(--primary) 5%,var(--background))}
+.skill-list{border-top:1px solid var(--border)}
+.skill-row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--border)}
+.skill-row .name{font-family:var(--font-mono);font-size:16px;font-weight:500;color:var(--foreground);letter-spacing:-0.01em}
+.skill-row .desc{font-size:16px;color:var(--muted-foreground)}
+.learning{margin-top:40px;display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;max-width:720px}
+.learning svg{flex:none;width:22px;height:22px;stroke:var(--primary);fill:none;stroke-width:1.6;margin-top:2px}
+.learning p{font-size:16px;line-height:1.6}
+.learning strong{font-weight:600}
+
+.edu-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:start;padding:32px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.edu-card h3{font-size:22px;line-height:1.3;letter-spacing:-0.015em;margin-bottom:8px;max-width:34ch}
+.edu-card .uni{font-size:16px;color:var(--muted-foreground)}
+.edu-status{font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--primary);border:1px solid var(--primary);border-radius:var(--radius);padding:6px 12px;white-space:nowrap}
+
+.contact{padding-bottom:96px}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:80px;align-items:start}
+.contact p.line{font-size:17px;margin-bottom:32px;max-width:44ch}
+.email-link{display:inline-block;font-family:var(--font-mono);font-size:clamp(22px,3.6vw,36px);letter-spacing:-0.02em;color:var(--foreground);border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:28px;word-break:break-word}
+.email-link:hover{color:var(--primary);border-color:var(--primary);text-decoration:none}
+.social{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:16px}
+.social a{font-family:var(--font-mono);font-size:15px;color:var(--primary)}
+.placeholder-note{font-size:14px;color:var(--muted-foreground);margin-bottom:32px}
+.contact-side{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.contact-side .mono{display:block;margin-bottom:16px;color:var(--primary)}
+.contact-side dl{display:grid;gap:14px}
+.contact-side dt{font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:2px}
+.contact-side dd{font-size:15px;line-height:1.45}
+.contact-side .btn{margin-top:24px;width:100%}
+
+.site-footer{border-top:1px solid var(--border);padding:40px 0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.footer-inner .name{font-family:var(--font-display);font-weight:600;font-size:16px;letter-spacing:-0.015em}
+.footer-inner .built{font-family:var(--font-mono);font-size:13px;color:var(--muted-foreground)}
+
+@media (max-width:900px){
+  .hero-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .about-grid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .about-facts{border-left:0;padding-left:0;border-top:1px solid var(--border);padding-top:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skill-row{grid-template-columns:200px minmax(0,1fr);gap:24px}
+}
+
+@media (max-width:520px){
+  html,body{overflow-x:hidden}
+  body{font-size:16px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 18px}
+  .header-inner{height:56px;gap:12px}
+  .wordmark{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .nav{gap:0}
+  .nav a[href="#about"],.nav a[href="#skills"],.nav a[href="#education"]{display:none}
+  .nav a[href="#contact"]{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--primary);font-weight:500}
+  .nav .btn{display:none}
+  .hero{padding:40px 0 40px}
+  .hero-grid{gap:28px}
+  .hero-label{margin-bottom:16px;font-size:12px}
+  .hero h1{font-size:clamp(30px,9vw,36px);letter-spacing:-0.03em;line-height:1.05}
+  .hero .sub{font-size:20px;margin-bottom:20px}
+  .hero p.lead{font-size:16px;margin-bottom:24px}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:8px}
+  .hero-actions .btn{width:100%;min-height:48px}
+  .hero-actions .textlink{justify-content:center}
+  .now-card{padding:20px}
+  .now-card li{font-size:15px}
+  section{padding:48px 0}
+  .section-head{margin-bottom:24px;gap:8px}
+  .section-head h2{font-size:22px}
+  .section-head .note{font-size:12px}
+  .about-grid{gap:24px}
+  .about-grid p{font-size:16px}
+  .about-facts{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:20px}
+  .skill-row{grid-template-columns:minmax(0,1fr);gap:4px;padding:16px 0}
+  .skill-row .name{font-size:15px}
+  .skill-row .desc{font-size:15px}
+  .learning{padding:20px;margin-top:24px;gap:12px}
+  .learning p{font-size:15px}
+  .edu-card{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}
+  .edu-card h3{font-size:19px}
+  .edu-status{justify-self:start}
+  .contact{padding-bottom:48px}
+  .contact-grid{gap:32px}
+  .contact p.line{margin-bottom:24px}
+  .email-link{font-size:20px;margin-bottom:20px}
+  .social{flex-direction:column;gap:4px;margin-bottom:12px}
+  .social a{font-size:14px;min-height:32px;display:inline-flex;align-items:center}
+  .placeholder-note{font-size:13px;margin-bottom:24px}
+  .contact-side{padding:20px}
+  .contact-side .btn{width:100%}
+  .site-footer{padding:32px 0}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+.skills { background: color-mix(in srgb, var(--primary) 5%, #ffffff); }
+
+@media (max-width: 520px) {
+  html, body { overflow-x: hidden; }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .wrap { padding: 0 18px; }
+  main, section, .hero-grid, .about-grid, .contact-grid, .skill-row, .edu-card, .footer-inner { min-width: 0; }
+  .hero-grid &gt; *, .about-grid &gt; *, .contact-grid &gt; *, .skill-row &gt; *, .edu-card &gt; * { min-width: 0; }
+
+  /* header */
+  .site-header { position: sticky; top: 0; z-index: 30; background: var(--background); }
+  .header-inner { height: 56px; gap: 12px; }
+  .wordmark { font-size: 16px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav { gap: 0; }
+  .nav a[href="#about"], .nav a[href="#skills"], .nav a[href="#education"] { display: none; }
+  .nav a[href="#contact"] { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--primary); font-weight: 500; }
+  .nav .btn { display: none; }
+
+  /* hero */
+  .hero { padding: 32px 0 40px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .hero-label { margin-bottom: 14px; font-size: 12px; }
+  .hero h1 { font-size: 32px; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 6px; }
+  .hero .sub { font-size: 20px; margin-bottom: 16px; }
+  .hero p.lead { font-size: 16px; line-height: 1.55; margin-bottom: 20px; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 8px; }
+  .hero-actions .btn { width: 100%; min-height: 48px; }
+  .hero-actions .textlink { justify-content: center; min-height: 44px; }
+  .now-card { padding: 18px; }
+  .now-card li { font-size: 15px; }
+
+  /* sections */
+  section { padding: 40px 0; }
+  .section-head { margin-bottom: 20px; gap: 6px; }
+  .section-head h2 { font-size: 22px; line-height: 1.2; }
+  .section-head .note { font-size: 12px; }
+
+  /* about */
+  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .about-grid p { font-size: 16px; line-height: 1.6; }
+  .about-grid p + p { margin-top: 14px; }
+  .about-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 20px; }
+
+  /* skills */
+  .skill-list { border-top: 1px solid var(--border); }
+  .skill-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; }
+  .skill-row .name { font-size: 15px; }
+  .skill-row .desc { font-size: 14px; }
+  .learning { padding: 18px; margin-top: 20px; gap: 12px; max-width: none; }
+  .learning p { font-size: 15px; }
+
+  /* education */
+  .edu-card { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; }
+  .edu-card h3 { font-size: 19px; line-height: 1.3; }
+  .edu-card .uni { font-size: 15px; }
+  .edu-status { justify-self: start; font-size: 11px; }
+
+  /* contact */
+  .contact { padding-bottom: 40px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .contact p.line { font-size: 16px; margin-bottom: 20px; }
+  .email-link { font-size: 20px; margin-bottom: 18px; word-break: break-word; }
+  .social { flex-direction: column; gap: 4px; margin-bottom: 12px; }
+  .social a { font-size: 14px; min-height: 36px; display: inline-flex; align-items: center; word-break: break-all; }
+  .placeholder-note { font-size: 13px; margin-bottom: 20px; }
+  .contact-side { padding: 18px; }
+  .contact-side .btn { width: 100%; min-height: 48px; }
+
+  /* footer */
+  .site-footer { padding: 28px 0; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .footer-inner .built { font-size: 13px; }
+
+  /* bottom bar */
+  .mobile-bar { display: flex; }
+}
+
+.mobile-bar { display: none; }
+
+.hero-grid{position:relative}
+.hero-grid &gt; div{position:relative}
+.hero-label{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:color-mix(in srgb,var(--primary) 6%,var(--background));color:var(--primary);font-family:var(--font-mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:28px}
+.hero-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 22%,transparent)}
+.hero h1{letter-spacing:-0.04em}
+.hero .sub{color:var(--foreground);opacity:.72}
+.hero p.lead{color:var(--muted-foreground);max-width:54ch}
+.hero-actions .btn-primary{box-shadow:0 1px 2px color-mix(in srgb,var(--foreground) 12%,transparent),0 8px 24px -12px color-mix(in srgb,var(--primary) 60%,transparent)}
+.hero-actions .btn-primary:hover{transform:translateY(-1px)}
+.hero-actions .btn{transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.now-card{position:relative;overflow:hidden;background:color-mix(in srgb,var(--card) 92%,var(--primary));box-shadow:0 1px 2px color-mix(in srgb,var(--foreground) 8%,transparent),0 24px 48px -32px color-mix(in srgb,var(--foreground) 40%,transparent)}
+.now-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--primary),color-mix(in srgb,var(--primary) 30%,transparent))}
+.now-card li span{color:var(--primary);opacity:.85}
+@media (max-width:520px){
+  .hero-label{margin-bottom:18px;font-size:11px;padding:5px 12px}
+  .now-card{box-shadow:none}
+}
+
+body{letter-spacing:-0.005em}
+h1,h2,h3{letter-spacing:-0.03em}
+.site-header{background:color-mix(in srgb,var(--background) 86%,transparent);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+.header-inner{height:76px}
+.wordmark{display:inline-flex;align-items:center;gap:10px}
+.wordmark::before{content:"";width:22px;height:22px;border-radius:7px;background:linear-gradient(140deg,var(--primary),color-mix(in srgb,var(--primary) 45%,var(--foreground)));box-shadow:0 4px 12px -6px color-mix(in srgb,var(--primary) 80%,transparent)}
+.nav a{position:relative;padding:6px 0}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--primary);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{border-radius:999px;box-shadow:0 1px 2px rgba(17,18,15,.1),0 10px 24px -14px color-mix(in srgb,var(--primary) 70%,transparent)}
+.btn{border-radius:999px;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-ghost{border-radius:999px}
+section{padding:104px 0}
+.section-head{margin-bottom:48px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.section-head h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-0.035em}
+.section-head .note{color:var(--primary)}
+.about-grid{gap:72px}
+.about-facts{gap:20px;border-left:1px solid var(--border);padding-left:36px}
+.about-facts dd{font-size:16.5px}
+.skills{background:color-mix(in srgb,var(--primary) 4%,var(--background))}
+.skill-row{grid-template-columns:280px minmax(0,1fr);padding:22px 0;transition:padding-left .2s ease,background .2s ease}
+.skill-row:hover{padding-left:10px;background:color-mix(in srgb,var(--primary) 4%,transparent)}
+.skill-row .name{font-size:16.5px}
+.learning{border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;max-width:760px}
+.edu-card{border-radius:var(--radius);box-shadow:var(--shadow);padding:36px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 94%,var(--primary)))}
+.edu-card h3{font-size:24px}
+.edu-status{border-radius:999px;padding:7px 14px;background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.contact-grid{gap:72px}
+.contact-side{border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+.email-link{letter-spacing:-0.03em}
+.site-footer{padding:48px 0;background:color-mix(in srgb,var(--foreground) 3%,var(--background))}
+.footer-inner .built{color:var(--muted-foreground)}
+@media (max-width:900px){
+  section{padding:72px 0}
+  .about-grid,.contact-grid{gap:40px}
+}
+@media (max-width:520px){
+  .header-inner{height:60px}
+  .wordmark::before{width:18px;height:18px;border-radius:6px}
+  section{padding:44px 0}
+  .section-head{padding-bottom:12px;margin-bottom:22px}
+  .skill-row:hover{padding-left:0;background:transparent}
+  .edu-card{padding:20px}
+  .learning{padding:20px}
+  .contact-side{padding:20px}
+}
+</style>
+</head><body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">Mehedi Hasan Miraz</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-label settle">Software Engineer · Dhaka</span>
+        <h1 id="hero-title" class="settle d1">Mehedi Hasan Miraz</h1>
+        <p class="sub settle d1">I build for the web.</p>
+        <p class="lead settle d2">Software engineering student at Daffodil International University. I build web interfaces with JavaScript, React and Node.js, and I am looking for my first role where I can learn from a real team.</p>
+        <div class="hero-actions settle d3">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="textlink" href="#skills">See my skills
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+      <aside class="now-card settle d4" aria-label="Currently">
+        <span class="mono">Currently</span>
+        <ul>
+          <li><span>Studying</span>CSE (Software Engineering)</li>
+          <li><span>At</span>Daffodil International University</li>
+          <li><span>Learning</span>React and Node.js</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-title">About</h2>
+        <span class="note">01 — Profile</span>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>I am a software engineering student at Daffodil International University in Dhaka. Most of my time goes into JavaScript, React and Node.js: building small interfaces, reading other people's code and learning how a product is put together.</p>
+          <p>I am early in my career and I say so plainly. What I bring is steady practice, curiosity and a habit of finishing what I start.</p>
+        </div>
+        <dl class="about-facts">
+          <div>
+            <dt>Studying</dt>
+            <dd>CSE (Software Engineering)</dd>
+          </div>
+          <div>
+            <dt>University</dt>
+            <dd>Daffodil International University</dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>Dhaka, Bangladesh</dd>
+          </div>
+          <div>
+            <dt>Looking for</dt>
+            <dd>Internships and junior roles</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="skills-title">What I work with</h2>
+        <span class="note">02 — Toolkit</span>
+      </div>
+      <ul class="skill-list">
+        <li class="skill-row">
+          <span class="name">JavaScript</span>
+          <span class="desc">The language I use every day</span>
+        </li>
+        <li class="skill-row">
+          <span class="name">React</span>
+          <span class="desc">Components, state and routing</span>
+        </li>
+        <li class="skill-row">
+          <span class="name">Node.js</span>
+          <span class="desc">APIs and server-side JavaScript</span>
+        </li>
+        <li class="skill-row">
+          <span class="name">HTML and CSS</span>
+          <span class="desc">Layout, responsive design and accessibility</span>
+        </li>
+        <li class="skill-row">
+          <span class="name">Git and GitHub</span>
+          <span class="desc">Version control and collaboration</span>
+        </li>
+        <li class="skill-row">
+          <span class="name">Figma</span>
+          <span class="desc">Reading and building from designs</span>
+        </li>
+      </ul>
+      <div class="learning">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 4.8 7.4 4 4.5 4v13.5c2.9 0 5.5.8 7.5 2.5 2-1.7 4.6-2.5 7.5-2.5V4c-2.9 0-5.5.8-7.5 2.5zM12 6.5V20"></path></svg>
+        <p><strong>Currently learning:</strong> React and Node.js, in that order. I am working through components and state first, then APIs and server-side JavaScript, and writing small things as I go.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="education-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="education-title">Education</h2>
+        <span class="note">03 — Study</span>
+      </div>
+      <div class="edu-card">
+        <div>
+          <h3>BSc in Computer Science and Engineering (Software Engineering)</h3>
+          <p class="uni">Daffodil International University, Dhaka</p>
+        </div>
+        <span class="edu-status">Undergraduate, ongoing</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="contact-title">Let's talk</h2>
+        <span class="note">04 — Contact</span>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <p class="line">Open to internships, junior roles and freelance work.</p>
+          <a class="email-link" href="mailto:your.email@example.com">your.email@example.com</a>
+          <div class="social">
+            <a href="https://github.com/your-username">github.com/your-username</a>
+            <a href="https://linkedin.com/in/your-username">linkedin.com/in/your-username</a>
+          </div>
+          <p class="placeholder-note">Replace these with your real links.</p>
+        </div>
+        <aside class="contact-side" aria-label="Contact details">
+          <span class="mono">Direct</span>
+          <dl>
+            <div>
+              <dt>Email</dt>
+              <dd>your.email@example.com</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Dhaka, Bangladesh</dd>
+            </div>
+          </dl>
+          <a class="btn btn-primary" href="mailto:your.email@example.com">Send an email</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span class="name">Mehedi Hasan Miraz</span>
+    <span class="built">Built with HTML, CSS and JavaScript</span>
+  </div>
+</footer>
+<nav class="mobile-bar" aria-label="Quick actions" style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:8px;">
+  <a href="#top" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:11px;color:var(--muted-foreground);text-decoration:none;">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg>
+    <span>Top</span>
+  </a>
+  <a href="#about" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:11px;color:var(--muted-foreground);text-decoration:none;">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"></path></svg>
+    <span>About</span>
+  </a>
+  <a href="#skills" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:11px;color:var(--muted-foreground);text-decoration:none;">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+    <span>Skills</span>
+  </a>
+  <a href="#contact" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:11px;color:var(--primary);font-weight:600;text-decoration:none;">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16v12H4z"></path><path d="M4 7l8 6 8-6"></path></svg>
+    <span>Contact</span>
+  </a>
+</nav>
+
+
+</body></html>
